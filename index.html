@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il mio percorso universitario</title>
+<meta name="claude:search" content="Landing page personale da aprire con un QR code: una pagina bianca con un punto blu che pulsa e un pulsante. Al clic si disegna una timeline blu verticale che scende con lo scroll, con un breve testo introduttivo, date, brevi pensieri in un carattere serif sottile e spazi per disegni o foto. Simile a un diario o quaderno illustrato del percorso di studi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Alice&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16181d;--soft:#6b7080;--blue:#1f5bff;--glow:rgba(31,91,255,.35);--paper:#fffdf7;--line:#e7e9ef}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100%}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+#intro{min-height:100svh;display:grid;place-items:center;padding:24px max(16px,5vw);text-align:center;position:relative}
+#intro .wrap{display:grid;justify-items:center;gap:clamp(36px,7vh,64px);transition:opacity .6s ease,transform .6s ease}
+#intro h1{font-weight:300;font-size:clamp(26px,5vw,42px);line-height:1.15;letter-spacing:-.01em;margin:0;max-width:16em}
+#intro h1 span{display:block;color:var(--soft);font-size:.55em;margin-top:14px;letter-spacing:0}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--blue);position:relative}
+.dot::before,.dot::after{content:"";position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,rgba(31,91,255,0) 70%);animation:breathe 2.6s ease-in-out infinite}
+.dot::after{inset:-10px;background:var(--blue);opacity:.25;animation:ring 2.6s ease-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+@keyframes ring{0%{transform:scale(.6);opacity:.45}100%{transform:scale(2.2);opacity:0}}
+#go{font:600 16px/1 Manrope,sans-serif;color:#fff;background:var(--blue);border:0;border-radius:999px;padding:16px 30px;min-height:48px;cursor:pointer;box-shadow:0 8px 24px -8px var(--glow);transition:transform .2s}
+#go:hover{transform:translateY(-2px)}
+#go:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+body.open #intro .wrap{opacity:0;transform:translateY(-12px);pointer-events:none}
+body.open #intro{min-height:0;height:0;padding:0;overflow:hidden;transition:height .8s ease .3s}
+</style>
+<section id="intro">
+  <div class="wrap">
+    <h1>Vi racconto il mio percorso universitario<span>Clicca sul pulsante per iniziare</span></h1>
+    <div class="dot" aria-hidden="true"></div>
+    <button id="go" type="button">Inizia</button>
+  </div>
+</section>
+
+<style>
+#tl{display:none;position:relative;max-width:1000px;margin:0 auto;padding:12vh max(16px,5vw) 18vh}
+body.open #tl{display:block}
+#track{position:relative;padding-top:8vh}
+.lead{max-width:34em;margin:0 auto clamp(56px,10vh,96px);font:400 clamp(19px,2.8vw,22px)/1.65 Alice,Georgia,serif;color:var(--ink)}
+.lead p{margin:0 0 1em}.lead p:last-child{margin:0}
+.rail,.fill{position:absolute;top:0;width:3px;border-radius:3px;left:9px}
+.rail{bottom:0;background:var(--line)}
+.fill{height:0;background:var(--blue);box-shadow:0 0 12px var(--glow)}
+.head{position:absolute;top:-9px;left:1px;width:19px;height:19px}
+.step{position:relative;padding-left:48px;margin-bottom:clamp(64px,12vh,120px)}
+.pt{position:absolute;left:3px;top:10px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:border-color .4s,background .4s,box-shadow .4s}
+.step.on .pt{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px rgba(31,91,255,.12)}
+.date{font-weight:300;font-size:clamp(24px,4vw,32px);line-height:1.1;color:var(--blue);margin:0 0 18px}
+.card{display:grid;gap:18px;align-items:center}
+.note{font:400 clamp(18px,2.6vw,20px)/1.65 Alice,Georgia,serif;color:#3a3f4b;max-width:30em}
+.note p{margin:0 0 .9em}.note p:last-child{margin:0}
+.pic{aspect-ratio:4/3;border:1px dashed #cfd5e3;border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--soft);font:400 16px/1.3 Alice,Georgia,serif;padding:16px}
+.pic img{width:100%;height:100%;object-fit:contain}
+.end{padding-left:48px;font-weight:300;font-size:clamp(22px,3.5vw,30px);line-height:1.2}
+.end small{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+.back{padding-left:48px;margin:40px 0 0}
+#back{font:600 15px/1 Manrope,sans-serif;color:var(--blue);background:#fff;border:1.5px solid var(--blue);border-radius:999px;padding:14px 24px;min-height:46px;cursor:pointer}
+#back:hover{background:rgba(31,91,255,.06)}#back:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.sample{font-size:13px;color:var(--soft);padding-left:48px;margin:0 0 48px}
+@media(min-width:760px){
+  .rail,.fill{left:50%;margin-left:-1.5px}
+  .head{left:calc(50% - 9.5px)}
+  .step{padding:0;width:50%;padding-right:56px}
+  .step:nth-child(even of .step){margin-left:50%;padding:0 0 0 56px}
+  .pt{left:auto;right:-9px}
+  .step:nth-child(even of .step) .pt{right:auto;left:-9px}
+  .step:nth-child(odd of .step){text-align:right}
+  .step:nth-child(odd of .step) .note{margin-left:auto}
+  .end,.back{padding-left:48px;margin:40px 0 0}
+#back{font:600 15px/1 Manrope,sans-serif;color:var(--blue);background:#fff;border:1.5px solid var(--blue);border-radius:999px;padding:14px 24px;min-height:46px;cursor:pointer}
+#back:hover{background:rgba(31,91,255,.06)}#back:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.sample{padding:0;text-align:center}
+}
+</style>
+<main id="tl" aria-live="polite">
+  <div class="lead">
+    <p>Ho deciso di creare una linea del tempo in cui racconto alcuni punti della mia esperienza durante l'università.</p>
+    <p>Lo faccio perché mi sento di voler condividere con voi alcune cose. Lo faccio perché mi sembra giusto che possiate avere un'idea chiara di quello che sto facendo e del motivo di alcune cose.</p>
+    <p>Ho scritto tutto nel modo più sincero possibile, senza fronzoli, con i miei pregi e i miei difetti.</p>
+  </div>
+  <div id="track">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="fill" aria-hidden="true"></div>
+    <div class="head dot" aria-hidden="true" style="width:19px;height:19px"></div>
+    <div id="steps"></div>
+  </div>
+  <p class="end">Grazie per aver letto fin qui.<small>Il percorso continua…</small></p>
+  <p class="back"><button id="back" type="button">Torna all'inizio</button></p>
+</main>
+
+<script>
+{
+const steps=[
+  {d:"Febbraio 2017",n:["Stavo facendo lo stage da elettricista a Castello, e per pranzo andavo a mangiare dalla zia Pinuccia.","Un giorno a caso mi disse: «Ma perché non studi ingegneria? Un ingegnere in famiglia ci vuole». Giuro che quella è stata la prima volta che mi è sembrata una cosa fattibile: prima era semplicemente troppo lontana dalla mia realtà."]},
+  {d:"Luglio 2020",n:["Tre anni dopo stavo facendo la maturità, ma ancora non avevo realizzato bene come e quando avrei potuto cominciare l'università. Essendo una cosa che mi spaventava, ho rimandato la decisione fino all'ultimo, così feci i test di ingresso per il Poli a giugno e luglio per cominciare a settembre.","Scelsi Cremona perché Milano mi sembrava troppo lontano e non sapevo come avrei fatto.","Scelsi gestionale perché volevo continuare a studiare le materie scientifiche, ma allo stesso tempo mi vedevo a fare un lavoro a contatto con le persone. Ho ripensato a questa cosa mille volte, e non so ancora se è stata azzeccata o no."]},
+  {d:"Settembre 2020",n:["Comincio l'uni, con il covid. Non conoscevo nessuno e seguivo le lezioni dal mio attuale studio di sopra. Alla prima lezione in presenza conosco un po' di ragazzi di Piacenza.","Avevano fatto tutti il Gioia, e io non sapevo cosa ci stavo facendo lì con loro."]},
+  {d:"Febbraio 2021",n:["Finisco la prima sessione, abbastanza bene: media tipo sul 25. Ma accetto tutto, perché mi cago troppo in mano per rifiutare e perché mi continua a venir detto di accettare tutto e finire il prima possibile (dopo ho cominciato a capire cosa bisogna ascoltare e cosa no).","Ho capito davvero cosa significa studiare e come certe persone diventano così brave. Tutt'ora non riesco ad applicarlo costantemente."]},
+  {d:"Luglio 2021",n:["Finito il primo anno. Ho sminchiato qualche esame sul momento per errori di distrazione o ansia, e ne ho fatti bene altri (non avevo ancora capito quanto la componente emotiva contasse sulle prestazioni).","In più sapevo di essere nel gruppo dei bravi, perché vedevo tanta gente che non passava gli esami. Ma qui ho realizzato che sono uno dei tantissimi, nulla di speciale."]},
+  {d:"Luglio 2022",n:["Scopro che studiare le materie di gestionale mi fa schifo: mi sembravano robe da bambini e buttavo sempre dentro dopo 10 minuti di lezione. Mi rompo il cazzo, cerco il posto più lontano per andarmene un po' via e scelgo la Finlandia.","È anche il periodo in cui smetto di giocare a pallone, dopo la Spes. È una cosa che non mi sarei mai aspettato potesse succedere nella mia vita, ma mi sono reso conto che, per come sono fatto, era un ambiente che mi faceva male: le persone erano poco sensibili, facevo fatica ad aprirmi e in generale mi assorbiva troppo mentalmente."]},
+  {d:"Settembre 2022 – Gennaio 2023",n:["Il periodo in cui sono stato in Finlandia. Qui conosco Pietro e capisco che la vita si può vivere in un altro modo (come ti pare), e proattivamente.","Io rimanevo molto fermo perché non riuscivo a capire che scopo dare alle cose, ma lì mi resi conto che per capirlo avrei dovuto cominciare a martellare in modo più pratico, su cose più tangibili.","Altra cosa: in Finlandia sto malissimo. Quello che studiavo non mi piaceva, mi sembrava superficiale e basta, il meteo è devastante, mi faccio pochi amici e passo tantissimo tempo da solo."]},
+  {d:"Febbraio 2023",n:["Dato che Pietro finisce tutti gli esami un semestre prima degli altri, lo voglio fare anch'io.","Li do tutti in Finlandia, torno a casa, studio fisica tecnica da degli appunti comprati e in 10 giorni lo do. All'esame prendo 18, perché negli appunti mancava una parte e io non lo sapevo. Da qui scopro che la media dei voti e l'andamento degli esami non sono così correlati a quanto e come capisci le cose: in parte sì, ma non quanto credessi.","Dopo l'ultimo esame ho una crisi. Comincio a capire che quelle cose non mi davano soddisfazione e realizzo che tutte le decisioni che avevo preso fino a quel momento erano per pararmi il culo, ma parandomi il culo mi stavo auto-distruggendo. Allora, mentre ero di sopra, mi giuro che nel prendere decisioni non avrei più considerato la paura, e che piuttosto sarei finito a vivere sotto un ponte, ma con la consapevolezza di aver dato il massimo.","Perché dare il massimo per me non era studiare 15 ore al giorno, ma prendere decisioni che mi facevano paura ed espormi, con il rischio di scoprire di non essere portato o di non farcela, e di allontanarmi da quella che per me era sempre stata la normalità che tutti vivevano e che avrei dovuto vivere anch'io."]},
+  {d:"Maggio 2023",n:["La mia situazione è questa: sto lavorando in SNAM, ma mi innervosisce così tanto l'ambiente, con quella nullafacenza, che durante le giornate vado a lavorare in Datapizza. Gli avevo scritto su Instagram e mi avevano fatto un colloquio. Lì eravamo in 5 e potevamo fare quello che volevamo: mi si apre un mondo e anch'io voglio fare quello che facevano loro, ma non subito.","Nel mentre stavo scrivendo anche la tesi da consegnare entro luglio, e qui rimango estremamente deluso da quanto all'università e al mio tutor non fregasse nulla. Mi avevano venduto il progetto come costruzione di modelli predittivi per rilevare possibili guasti sulle stazioni di rifornimento controllate da SNAM; in realtà dovevo solo leggere dei fogli Excel con tabelle enormi e cercare di capire cosa stava succedendo.","Nessuna matematica, niente informatica e nessun metodo.","Per me era inspiegabile come si fossero venduti al Poli così e come nessuno dicesse nulla a riguardo. Perdo ancora un po' di fiducia e capisco che dietro a queste mega aziende, che da fuori mi sembravano una macchina perfetta, in realtà ci sono persone che usano Excel e a cui non frega un cazzo. Ho usato questa nuova visione a mio vantaggio negli anni: è stato come imparare una dinamica in più del gioco."]},
+  {d:"Luglio 2023",n:["Qui mi laureo mentre sono ancora in Datapizza, e c'eravate.","In quel periodo vivevo dalla zia Monica, c'erano 50 gradi e facevo avanti e indietro tutti i giorni da Milano per lavorare in Datapizza. È stato un po' il periodo che mi ha svoltato."]},
+  {d:"Settembre 2023",n:["Dato che avevo capito di non saper fare nulla a livello informatico, e che se avessi capito questa parte avrei compreso molte, molte più cose di come gira il mondo, decido, ad cazz*m, di iscrivermi a ingegneria informatica, arrivando da gestionale e dovendo recuperare 40 crediti dalla triennale (i 4 esami più difficili più i progetti).","Tra l'altro ero sempre stato convinto che o uno nasceva informatico, cominciando a programmare a 12 anni e appassionandosi da solo, oppure non c'era alternativa. Questo mi metteva tantissima ansia, ma mi ripetevo che se fossi riuscito a fare uno dei percorsi più difficili, arrivando da uno che non c'entrava nulla e senza nemmeno una passione della madonna, poi nella vita avrei potuto imparare qualsiasi cosa (spoiler: chiedetemi oggi se riesco a imparare qualsiasi cosa)."]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const box=document.getElementById('steps');
+box.innerHTML=steps.map(s=>`<article class="step"><span class="pt"></span><h2 class="date">${esc(s.d)}</h2><div class="card"><div class="note">${s.n.map(x=>`<p>${esc(x)}</p>`).join('')}</div>${s.img?`<div class="pic"><img src="${esc(s.img)}" alt=""></div>`:''}</div></article>`).join('');
+
+const body=document.body,tl=document.getElementById('tl'),rail=document.querySelector('#track .rail'),fill=tl.querySelector('.fill'),head=tl.querySelector('.head');
+const items=[...tl.querySelectorAll('.step')];
+let max=0;
+function draw(){
+  if(!body.classList.contains('open'))return;
+  const r=rail.getBoundingClientRect();
+  const target=innerHeight*0.62-r.top;
+  const h=Math.max(0,Math.min(r.height,target));
+  max=Math.max(max,h);
+  fill.style.height=max+'px';
+  head.style.transform=`translateY(${max}px)`;
+  const base=r.top+max;
+  items.forEach(el=>{const p=el.querySelector('.pt').getBoundingClientRect();el.classList.toggle('on',p.top<=base+2)});
+}
+document.getElementById('go').addEventListener('click',()=>{
+  body.classList.add('open');
+  body.classList.remove('locked');
+  
+  let t0=null;const intro=()=>{draw();};
+  requestAnimationFrame(function grow(ts){t0??=ts;const r=rail.getBoundingClientRect();const g=Math.min(innerHeight*0.62-r.top,(ts-t0)*0.6);if(g>max){max=g;fill.style.height=max+'px';head.style.transform=`translateY(${max}px)`;}draw();if(ts-t0<1600)requestAnimationFrame(grow);});
+});
+document.getElementById('back').addEventListener('click',()=>{
+  scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{body.classList.remove('open');body.classList.add('locked');max=0;fill.style.height='0';head.style.transform='';items.forEach(el=>el.classList.remove('on'));scrollTo(0,0);document.getElementById('go').focus({preventScroll:true});},700);
+});
+addEventListener('scroll',draw,{passive:true});
+const ro=new ResizeObserver(()=>{max=0;draw()});ro.observe(tl);
+}
+</script>
+</body>
+</html>
